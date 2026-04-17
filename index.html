@@ -22,6 +22,12 @@
           <a href="#projects" class="nav-item">Projects</a>
           <a href="#contact" class="nav-item">Contact</a>
         </nav>
+        
+        <div class="hamburger" onclick="toggleMenu()">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
       </div>
     </header>
     
@@ -146,74 +152,64 @@ Selain itu, website ini juga menggunakan Google Fonts (Poppins) untuk mempercant
 </section>
 
     <section id="contact" class="contact-section">
-        <h2 class="section-title glow">Contact </h2>
-        <script>
-      function handleSubmit(event) {
-        event.preventDefault();
-        const form = event.target;
-        const name = form.querySelector('input[type="text"]').value;
-        const email = form.querySelector('input[type="email"]').value;
-        const message = form.querySelector('textarea').value;
+      <h2 class="section-title glow">Contact</h2>
       
-        if(name && email && message){
-          alert(`Thank you, ${name}! Your message has been sent.`);
-          form.reset();
-        } else {
-          alert('Please fill in all fields.');
-        }
-      }
-      </script>
-       <section id="contact" class="contact-section">
-      <h2 class="section-title"></h2>
       <div class="contact-container glass">
-  <div class="contact-item">
-    <img src="againn.png" alt="Location" class="contact-icon">
-    <p>Cibubur, Jawa Barat</p>
-  </div>
-
-  <div class="contact-item">
-    <img src="tes.png" alt="Email" class="contact-icon">
-    <p>indraraka00@gmail.com</p>
-  </div>
-
-  <div class="contact-item">
-    <img src="tttt.png" alt="Phone" class="contact-icon">
-    <p>0895-3214-06255</p>
-  </div>
-
- 
-  <div class="contact-item">
-    <img src="cul.png" alt="Behance" class="contact-icon">
-    <p>@zhelyy7yyy</p>
-  </div>
-
-  <div class="contact-item">
-    <img src="boooo.png" alt="Dribbble" class="contact-icon">
-    <p>indra_rakaa</p>
-  </div>
-
-  <div class="contact-item">
-    <img src="fe.png" alt="Website" class="contact-icon">
-    <p>Indra Raka</p>
-  </div>
-</div>
-
-    </section>
-  </main>
-  <div class="contact-container glass">
-          <form class="contact-form" onsubmit="handleSubmit(event)">
-            <input type="text" class="form-input" placeholder="Your name :" required>
-            <input type="email" class="form-input" placeholder="Your email :" required>
-            <textarea class="form-textarea" placeholder="Your message :" required></textarea>
-            
-            <button type="submit" class="submit-button">
-              <span>Send Message</span>
-            </button>
-          </form>
+        <div class="contact-item">
+          <img src="againn.png" alt="Location" class="contact-icon">
+          <p>Cibubur, Jawa Barat</p>
         </div>
-      </section>
+        <div class="contact-item">
+          <img src="tes.png" alt="Email" class="contact-icon">
+          <p>indraraka00@gmail.com</p>
+        </div>
+        <div class="contact-item">
+          <img src="tttt.png" alt="Phone" class="contact-icon">
+          <p>0895-3214-06255</p>
+        </div>
+        <div class="contact-item">
+          <img src="cul.png" alt="Behance" class="contact-icon">
+          <p>@zhelyy7yyy</p>
+        </div>
+        <div class="contact-item">
+          <img src="boooo.png" alt="Dribbble" class="contact-icon">
+          <p>indra_rakaa</p>
+        </div>
+        <div class="contact-item">
+          <img src="fe.png" alt="Website" class="contact-icon">
+          <p>Indra Raka</p>
+        </div>
+      </div>
+      
+      <div class="contact-container glass">
+        <form class="contact-form" onsubmit="handleSubmit(event)">
+          <input type="text" class="form-input" placeholder="Your name :" required>
+          <input type="email" class="form-input" placeholder="Your email :" required>
+          <textarea class="form-textarea" placeholder="Your message :" required></textarea>
+          <button type="submit" class="submit-button">
+            <span>Send Message</span>
+          </button>
+        </form>
+      </div>
+    </section>
       
   <script>
+    // Form submission handler
+    function handleSubmit(event) {
+      event.preventDefault();
+      const form = event.target;
+      const name = form.querySelector('input[type="text"]').value;
+      const email = form.querySelector('input[type="email"]').value;
+      const message = form.querySelector('textarea').value;
+    
+      if(name && email && message){
+        alert(`Thank you, ${name}! Your message has been sent.`);
+        form.reset();
+      } else {
+        alert('Please fill in all fields.');
+      }
+    }
+
     // Smooth scroll
     document.querySelectorAll('.nav-item').forEach(link => {
       link.addEventListener('click', e => {
@@ -222,6 +218,20 @@ Selain itu, website ini juga menggunakan Google Fonts (Poppins) untuk mempercant
       });
     });
 
+    // Hamburger menu toggle
+    function toggleMenu() {
+      const navMenu = document.querySelector('.nav-menu');
+      navMenu.classList.toggle('active');
+    }
+
+    // Close menu when clicking outside
+    document.addEventListener('click', function(event) {
+      const navMenu = document.querySelector('.nav-menu');
+      const hamburger = document.querySelector('.hamburger');
+      if (!navMenu.contains(event.target) && !hamburger.contains(event.target)) {
+        navMenu.classList.remove('active');
+      }
+    });
     
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
